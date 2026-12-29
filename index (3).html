@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Vasos para elotes</title>
+<meta name="description" content="Página de venta de vasos de exhibición para puestos de elotes. Al bajar, un vaso en 3D se va armando pieza por pieza: vaso, maíz, crema, chile y letrero de precio. Al final se arma el vaso propio y se copia el pedido. Colores vivos de feria; landing page con animación al hacer scroll.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{--noche:#2b0a20;--rosa:#cf0f7a;--lona:#1c3fc6;--chile:#b01027;--maiz:#ffbd12;--turquesa:#19bcab;--claro:#fff;--tinta:#2b0a20}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--noche)}
+body{margin:0;color-scheme:light;color:var(--claro);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Caprasimo,"Cooper Black",Georgia,serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,7.4vw,96px)}h2{font-size:clamp(40px,6vw,82px)}
+p{margin:0;max-width:34em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--maiz);outline-offset:3px}
+.fondo{position:fixed;inset:0;z-index:-2}
+canvas#escena{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.w{display:inline-block;white-space:nowrap}.l{display:inline-block;will-change:transform,opacity}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="fondo" id="f0" style="background:var(--noche)"></div><div class="fondo" id="f1"></div>
+<canvas id="escena" aria-hidden="true"></canvas>
+
+<style>
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(5vw,16px);transition:color .3s,opacity .3s}
+header b{font:400 21px/1 Caprasimo,"Cooper Black",serif}
+header a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:#fff;color:var(--tinta);font-weight:800;text-decoration:none}
+</style>
+<header id="cab"><b>Vasos para elotes</b><a href="#arma">Pedir</a></header>
+
+<style>
+section{position:relative}
+.fijo{position:sticky;top:0;height:100vh;height:100svh;padding:88px max(5vw,16px) 96px;display:flex;flex-direction:column;gap:18px}
+.oscuro{color:var(--tinta)}
+#inicio{height:190vh}#inicio .fijo{align-items:center;text-align:center;justify-content:flex-start;padding-top:max(96px,13vh)}
+#inicio h1{max-width:12em}
+.paso{height:210vh}.paso .fijo{justify-content:center;width:min(50%,660px)}
+.paso.der .fijo{margin-left:auto;padding-left:0}.paso.izq .fijo{padding-right:0}
+#listo{height:210vh}#listo .fijo{align-items:center;text-align:center;justify-content:flex-start;padding-top:max(88px,11vh)}
+.paso p,#inicio p,#listo p{font-size:clamp(17px,1.5vw,21px)}
+@media(max-width:760px){.paso .fijo{width:100%;justify-content:flex-end;padding:0 20px 92px!important}.paso .fijo{gap:10px}}
+</style>
+<main>
+<section id="inicio" data-fondo="--noche"><div class="fijo">
+<h1 data-letras>Que se antoje antes de leer el menú</h1>
+<p>Vasos de exhibición para puestos de elotes. Baja y mira cómo se arma uno.</p></div></section>
+
+<section class="paso izq" data-fondo="--rosa" data-pieza="Vaso"><div class="fijo">
+<h2 data-letras>Primero, el vaso</h2>
+<p>Blanco, con rombos en relieve que se ven desde la fila. Se queda en tu barra todo el día y no gastas producto en la muestra.</p></div></section>
+
+<section class="paso der" data-fondo="--lona" data-pieza="Maíz"><div class="fijo">
+<h2 data-letras>Cae el maíz</h2>
+<p>Granos gruesos y amarillos, uno junto al otro. No se secan, no se oscurecen y mañana se ven igual que hoy.</p></div></section>
+
+<section class="paso izq" data-fondo="--chile" data-pieza="Crema"><div class="fijo">
+<h2 data-letras>Luego, crema y queso</h2>
+<p>La capa blanca que todos buscan con los ojos. Aquí no se derrite con el sol ni atrae moscas.</p></div></section>
+
+<section class="paso der oscuro" data-fondo="--maiz" data-pieza="Chile"><div class="fijo">
+<h2 data-letras>Y el toque de chile</h2>
+<p>La punta roja remata el vaso y hace que se note entre los demás puestos.</p></div></section>
+
+<section class="paso izq oscuro" data-fondo="--turquesa" data-pieza="Letrero"><div class="fijo">
+<h2 data-letras>Con su precio al frente</h2>
+<p>Un letrero con pie propio, en números grandes. Tu cliente sabe cuánto cuesta cada tamaño sin tener que preguntar.</p></div></section>
+
+<section id="listo" data-fondo="--noche"><div class="fijo">
+<h2 data-letras>Tu barra, completa</h2>
+<p>Un vaso por cada tamaño que vendes, del chico al más grande. Los precios son de ejemplo: tú pones los tuyos.</p></div></section>
+
+<style>
+#arma{min-height:100vh;padding:104px max(5vw,16px) 120px;display:flex;align-items:center}
+form{width:min(100%,520px);background:#fff;color:var(--tinta);border-radius:28px;padding:clamp(20px,3vw,36px);display:grid;gap:20px}
+form h2{font-size:clamp(32px,4vw,46px)}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}legend,.et{font-weight:800;padding:0;margin-bottom:8px;display:block}
+input[type=text]{font:400 26px/1 Caprasimo,serif;width:100%;height:56px;padding:0 16px;border:2px solid var(--tinta);border-radius:14px;color:inherit;background:#fff}
+.op{position:relative;display:inline-flex;align-items:center}.op input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.op span{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border:2px solid #d9c9d3;border-radius:99px;font-weight:600}
+.op i{width:22px;height:22px;border-radius:50%;background:var(--c)}
+.op input:checked+span{border-color:var(--tinta);background:var(--tinta);color:#fff}.op input:focus-visible+span{outline:3px solid var(--rosa);outline-offset:3px}
+.cant{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;width:100%}
+.cant div{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.cant output{font:400 22px/1 Caprasimo,serif;width:1.6em;text-align:center}
+.cant span{display:flex;align-items:center}
+button{font:800 17px/1 Figtree,sans-serif;cursor:pointer;border:0;border-radius:99px;min-height:44px}
+.mm{width:44px;flex:none;background:#f6e4ee;color:var(--tinta);font-size:22px}
+#copiar{background:var(--rosa);color:#fff;min-height:56px;font-size:18px}
+#msj{white-space:pre-wrap;background:#fdf1f7;border-radius:14px;padding:14px 16px;font-size:15px;user-select:all}
+@media(max-width:480px){.cant{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){#arma{padding-top:62vh;align-items:flex-start}}
+footer{background:var(--maiz);color:var(--tinta);padding:44px max(5vw,16px) 92px;display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;align-items:baseline}
+footer b{font:400 30px/1.1 Caprasimo,serif}
+</style>
+<section id="arma" data-fondo="--rosa">
+<form id="pedido">
+<h2>Arma el tuyo</h2>
+<div><label class="et" for="precio">Precio en el letrero</label><input type="text" id="precio" value="$7" maxlength="6" autocomplete="off"></div>
+<fieldset id="colores"><legend>Color del letrero</legend></fieldset>
+<fieldset><legend>Encima del maíz</legend>
+<label class="op"><input type="checkbox" id="crema" checked><span>Crema y queso</span></label>
+<label class="op"><input type="checkbox" id="chile" checked><span>Chile</span></label></fieldset>
+<fieldset><legend>Cuántos de cada tamaño</legend><div class="cant" id="cant"></div></fieldset>
+<div><span class="et">Tu pedido</span><div id="msj" aria-live="polite"></div></div>
+<button type="submit" id="copiar">Copiar pedido</button>
+</form></section>
+</main>
+<footer><b>Vasos para elotes</b><p>Vasos de exhibición para puestos, carritos y ferias. Son de muestra, no para servir comida.</p></footer>
+
+<style>
+#avance{pointer-events:none;position:fixed;z-index:4;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:6px;padding:7px;border-radius:99px;background:#fff;color:var(--tinta);margin:0;list-style:none;transition:opacity .3s;box-shadow:0 6px 24px rgba(43,10,32,.25)}
+#avance li{position:relative;overflow:hidden;padding:7px 14px;border-radius:99px;background:#f1e6ec;font-size:14px;font-weight:800;line-height:1.2}
+#avance i{position:absolute;inset:0;background:var(--c);transform-origin:0 0;transform:scaleX(0)}#avance span{position:relative}
+@media(max-width:420px){#avance{gap:4px;padding:5px}#avance li{padding:7px 9px;font-size:13px}}
+</style>
+<ol id="avance" aria-label="Piezas del vaso"></ol>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+<script>{
+// ---- Cambia aquí tus datos. WHATSAPP: solo números, con código de país (ejemplo 573001234567)
+const WHATSAPP = '';
+const TAMANOS = [['Chico', '$4', 1.86, 1], ['Mediano', '$5', 2.02, 1], ['Grande', '$7', 2.2, 1], ['Extra grande', '$8', 2.62, 1.06]]; // nombre, precio de ejemplo, alto, ancho
+const COLORES = [['Rosa', '#e0168a'], ['Rojo', '#d3122e'], ['Azul', '#1c3fc6'], ['Verde', '#0c9a55'], ['Negro', '#1d1720']];
+const PIEZA = { Vaso: '#ffffff', 'Maíz': '#ffcf3d', Crema: '#ffffff', Chile: '#ff8d96', Letrero: '#ff9fd2' };
+
+const $ = (i) => document.getElementById(i), cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), mix = (a, b, p) => a + (b - a) * p, suave = (p) => p * p * (3 - 2 * p);
+const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches, secs = [...document.querySelectorAll('section')], css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fondos = secs.map((s) => css(s.dataset.fondo)), oscuro = secs.map((s) => s.classList.contains('oscuro'));
+const pasos = secs.filter((s) => s.dataset.pieza);
+$('avance').innerHTML = pasos.map((s) => `<li><i style="--c:${{ Vaso: '#f7b6da', 'Maíz': '#ffcf3d', Crema: '#cfe0ff', Chile: '#ff9aa2', Letrero: '#8fe6dc' }[s.dataset.pieza]}"></i><span>${s.dataset.pieza}</span></li>`).join('');
+const barras = [...document.querySelectorAll('#avance i')];
+
+// ---- títulos letra por letra
+const titulos = secs.map((s) => { const h = s.querySelector('[data-letras]'); if (!h || quieto) return []; const t = h.textContent; h.setAttribute('aria-label', t); h.innerHTML = t.split(' ').map((w) => `<span class="w" aria-hidden="true">${[...w].map((c) => `<span class="l">${c}</span>`).join('')}</span>`).join(' '); return [...h.querySelectorAll('.l')]; });
+const fijos = secs.map((s) => s.querySelector('.fijo')), textos = secs.map((s) => s.querySelector('.fijo p'));
+function revela(k, p) { const L = titulos[k]; L.forEach((e, i) => { const u = suave(cl(p * 1.9 - (i / L.length) * 0.9)); e.style.opacity = u; e.style.transform = `translateY(${(1 - u) * 0.55}em) rotate(${(1 - u) * 7}deg)`; }); const q = textos[k]; if (q && !quieto) { const u = suave(cl((p - 0.55) / 0.45)); q.style.opacity = u; q.style.transform = `translateY(${(1 - u) * 26}px)`; } }
+
+// ---- 3D
+let R, cam, esc, raiz, vasos = [], HW = 1, HH = 1, listo3d = false;
+const T = window.THREE;
+function azar(n) { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); }
+function geoVaso() { // pared con rombos en relieve + borde
+  const N = 288, M = 110, g = new T.PlaneGeometry(1, 1, N, M), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const u = p.getX(i) + 0.5, v = p.getY(i) + 0.5; let r;
+    if (v < 0.8) { const h = v / 0.8; r = mix(0.7, 0.93, h); const cy = (h - 0.47) / 0.3; let b = 0; if (Math.abs(cy) < 1.25) { const x = u * 9, a = Math.abs(((x % 1) + 1) % 1 - 0.5) * 2, a2 = Math.abs(((x + 0.5) % 1 + 1) % 1 - 0.5) * 2; const d1 = a * 1.08 + Math.abs(cy) * 0.98, d2 = a2 * 1.75 + Math.abs(Math.abs(cy) - 0.9) * 2.1; for (const d of [d1, d2]) { const c = cl((0.95 - d) / 0.09); b = Math.max(b, c * (d < 0.62 ? 1 - cl((0.62 - d) / 0.07) * 0.75 + cl((0.36 - d) / 0.07) * 0.75 : 1)); } } r += b * 0.034; }
+    else { const h = (v - 0.8) / 0.2; r = 0.93 + 0.075 * cl(h / 0.1) + 0.02 * h - 0.05 * cl((h - 0.93) / 0.07) ** 2; }
+    const a = u * Math.PI * 2; p.setXYZ(i, Math.sin(a) * r, v, Math.cos(a) * r); }
+  g.computeVertexNormals(); const n = g.attributes.normal; for (let j = 0; j <= M; j++) { const a = j * (N + 1), b = a + N; const x = n.getX(a) + n.getX(b), y = n.getY(a) + n.getY(b), z = n.getZ(a) + n.getZ(b), l = Math.hypot(x, y, z); n.setXYZ(a, x / l, y / l, z / l); n.setXYZ(b, x / l, y / l, z / l); } return g; }
+function geoGrano() { const g = new T.SphereGeometry(1, 14, 10), p = g.attributes.position, f = (x) => Math.sign(x) * Math.pow(Math.abs(x), 0.62); for (let i = 0; i < p.count; i++) p.setXYZ(i, f(p.getX(i)), f(p.getY(i)), f(p.getZ(i))); g.computeVertexNormals(); return g; }
+const anillos = (L) => L.flatMap(([r, y, n], k) => Array.from({ length: n }, (_, i) => { const a = (i + (k % 2) * 0.5) / n * Math.PI * 2 + azar(i + k * 40) * 0.12; return [Math.sin(a) * r, y + azar(i + k * 17) * 0.05, Math.cos(a) * r, a]; }));
+const CAPAS = {
+  maiz: { c: '#ffc814', t: 0.118, pts: anillos([[0.84, 0.03, 23], [0.86, 0.16, 23], [0.7, 0.27, 19], [0.52, 0.31, 13]]) },
+  crema: { c: '#fffdf6', t: 0.112, pts: anillos([[0.62, 0.4, 17], [0.46, 0.5, 13], [0.28, 0.52, 7]]) },
+  chile: { c: '#d60f30', t: 0.088, pts: anillos([[0.36, 0.63, 12], [0.21, 0.69, 7], [0.05, 0.74, 2]]) } };
+let G1, G2, matVaso, mats = {};
+const M4 = () => new T.Matrix4(), mt = window.THREE && M4(), q4 = mt && new T.Quaternion(), e4 = mt && new T.Euler(), v1 = mt && new T.Vector3(), v2 = mt && new T.Vector3();
+function rr(w, h, r) { const s = new T.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; }
+function vaso(alto, ancho, precio) { const g = new T.Group(), P = { g, alto, partes: {} }; const c = new T.Mesh(G1, matVaso); c.scale.set(ancho, alto, ancho); g.add(c); const dentro = new T.Mesh(new T.CylinderGeometry(0.93, 0.66, 1, 48, 1, true), new T.MeshStandardMaterial({ color: '#d9d2d6', side: T.BackSide, roughness: 0.8 })); dentro.scale.set(ancho, alto * 0.985, ancho); dentro.position.y = alto * 0.49; g.add(dentro); const fondo = new T.Mesh(new T.CircleGeometry(0.7, 40), new T.MeshStandardMaterial({ color: '#b9aeb5' })); fondo.rotation.x = -Math.PI / 2; fondo.position.y = 0.05; fondo.scale.setScalar(ancho); g.add(fondo);
+  const canvas = document.createElement('canvas'); canvas.width = canvas.height = 128; const x = canvas.getContext('2d'), q = x.createRadialGradient(64, 64, 6, 64, 64, 63); q.addColorStop(0, 'rgba(20,0,14,.62)'); q.addColorStop(1, 'rgba(20,0,14,0)'); x.fillStyle = q; x.fillRect(0, 0, 128, 128); const so = new T.Mesh(new T.PlaneGeometry(3.4, 2.9), new T.MeshBasicMaterial({ map: new T.CanvasTexture(canvas), transparent: true, depthWrite: false })); so.rotation.x = -Math.PI / 2; so.position.set(0.12, 0.003, 0.1); g.add(so);
+  for (const k in CAPAS) { const C = CAPAS[k], m = new T.InstancedMesh(G2, mats[k], C.pts.length), col = new T.Color(); C.pts.forEach((_, i) => m.setColorAt(i, col.set('#fff').multiplyScalar(0.86 + 0.14 * azar(i * 3 + 1)))); m.frustumCulled = false; const relleno = new T.Mesh(new T.SphereGeometry(1, 32, 12, 0, 6.29, 0, 1.571), mats[k]); relleno.scale.set(...{ maiz: [0.86, 0.34, 0.86], crema: [0.6, 0.52, 0.6], chile: [0.34, 0.66, 0.34] }[k]); g.add(m, relleno); relleno.position.y = alto - 0.02; P.partes[k] = { m, relleno, C, v: -1 }; }
+  const L = new T.Group(), mp = new T.MeshStandardMaterial({ color: '#e0168a', roughness: 0.42 }), gp = new T.ExtrudeGeometry(rr(1.42, 1.02, 0.15), { depth: 0.09, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 3, curveSegments: 10 }); const pl = new T.Mesh(gp, mp); pl.position.y = 0.58; L.add(pl); const pie = new T.Mesh(new T.ExtrudeGeometry(rr(1.08, 0.46, 0.08), { depth: 0.07, bevelSize: 0.015, bevelThickness: 0.015 }), mp); pie.rotation.x = -Math.PI / 2; pie.position.set(0, 0.015, 0.1); L.add(pie);
+  const lc = document.createElement('canvas'); lc.width = 512; lc.height = 368; const lx = lc.getContext('2d'), lt = new T.CanvasTexture(lc); lt.colorSpace = T.SRGBColorSpace; lt.anisotropy = 8; const num = new T.Mesh(new T.PlaneGeometry(1.42, 1.02), new T.MeshStandardMaterial({ map: lt, transparent: true, roughness: 0.5 })); num.position.set(0, 0.58, 0.114); L.add(num); L.position.set(0, 0, 1.16 * ancho); L.rotation.x = -0.05; g.add(L); P.letrero = L;
+  P.precio = (t, col) => { if (col) mp.color.set(col); lx.clearRect(0, 0, 512, 368); let z = 300; lx.textAlign = 'center'; lx.textBaseline = 'middle'; do { z -= 8; lx.font = `${z}px Caprasimo, "Cooper Black", serif`; } while (lx.measureText(t).width > 430 && z > 60); lx.fillStyle = 'rgba(60,0,35,.35)'; lx.fillText(t, 262, 204); lx.fillStyle = '#fff'; lx.fillText(t, 256, 196); lt.needsUpdate = true; }; P.txt = precio; P.precio(precio);
+  P.capa = (k, p) => { const o = P.partes[k]; p = cl(p); if (o.v === p) return; o.v = p; const n = o.C.pts.length; o.C.pts.forEach((t, i) => { const u = cl(p * 1.9 - azar(i * 7 + 2) * 0.9), a = u < 0.72 ? (u / 0.72) ** 2 : 1 - Math.sin((u - 0.72) / 0.28 * Math.PI) * 0.05, d = 1 - a; e4.set(d * 5 * (azar(i) - 0.5) - 0.25 * Math.cos(t[3]), t[3] + d * 4 * azar(i + 5), d * 5 * (azar(i + 9) - 0.5)); q4.setFromEuler(e4); v1.set(t[0] * (1 + d * 0.5), alto + t[1] + d * (3.4 + 1.8 * azar(i + 3)), t[2] * (1 + d * 0.5)); const s = u <= 0 ? 0 : o.C.t; v2.set(s, s * 0.96, s); mt.compose(v1, q4, v2); o.m.setMatrixAt(i, mt); }); o.m.instanceMatrix.needsUpdate = true; o.m.visible = p > 0; o.relleno.visible = p > 0.93; };
+  P.cartel = (p) => { p = cl(p); L.visible = p > 0.001; const u = 1 - (1 - p) ** 3; L.position.y = (1 - u) * 0.5; L.position.z = 1.16 * ancho + (1 - u) * 7; L.rotation.y = (1 - u) * -5.2; }; return P; }
+function monta() { R = new T.WebGLRenderer({ canvas: $('escena'), antialias: true, alpha: true }); R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.toneMapping = T.NoToneMapping; cam = new T.PerspectiveCamera(26, 1, 0.1, 80); esc = new T.Scene();
+  const es = new T.Scene(); es.background = new T.Color('#cfc6cc'); const luz = (c, k, w, h, x, y, z) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), side: 2 })); m.position.set(x, y, z); m.lookAt(0, 0, 0); es.add(m); }; luz('#fff6e6', 7, 5, 5, -5, 6, 5); luz('#ffd9ef', 3, 3, 7, 7, 1, 2); luz('#ffffff', 2.2, 8, 3, 0, 8, -3); const pm = new T.PMREMGenerator(R); esc.environment = pm.fromScene(es, 0.05).texture;
+  const d = new T.DirectionalLight('#fff6e8', 2.35); d.position.set(-4, 6, 6); esc.add(d); const d2 = new T.DirectionalLight('#ff9ad0', 0.55); d2.position.set(6, 2, -2); esc.add(d2);
+  G1 = geoVaso(); G2 = geoGrano(); matVaso = new T.MeshStandardMaterial({ color: '#ffffff', roughness: 0.7, side: T.FrontSide, envMapIntensity: 0.62 }); for (const k in CAPAS) mats[k] = new T.MeshStandardMaterial({ color: CAPAS[k].c, roughness: k === 'crema' ? 0.6 : 0.42, envMapIntensity: 0.62 });
+  raiz = new T.Group(); esc.add(raiz); vasos = TAMANOS.map(([, p, a, w]) => { const v = vaso(a, w, p); raiz.add(v.g); return v; }); listo3d = true; }
+
+// ---- dónde está cada cosa en cada sección: { x, y, s: tamaño, g: giro, sep: 0 un solo vaso, 1 los cuatro }
+function lugar(k) { const alto = HW < HH * 0.8, n = secs[k]; if (n.id === 'inicio' || n.id === 'listo') return alto ? { x: 0, y: -0.19 * HH, s: Math.min(HW / 2.8, HH * 0.165), g: -0.12, sep: 1 } : { x: 0, y: n.id === 'inicio' ? -0.78 * HH : -0.66 * HH, s: Math.min(HW * 1.8 / 9.9, HH * 1.04 / 3.4), g: 0, sep: 1 };
+  const lado = n.classList.contains('der') ? -1 : 1; if (alto) return { x: 0, y: n.id === 'arma' ? 0.06 * HH : -0.2 * HH, s: Math.min(HW / 1.32, HH * (n.id === 'arma' ? 0.72 : 0.9) / 3.05), g: 0.3 * lado, sep: 0 }; return { x: lado * HW * (n.id === 'arma' ? 0.42 : 0.47), y: -0.57 * HH, s: Math.min(HH * 1.28 / 3.05, HW * 0.36), g: -0.28 * lado, sep: 0 }; }
+let medidas = [], scr = scrollY, ultimo = -1, sucio = true;
+function mide() { const y = scrollY; medidas = secs.map((s) => { const r = s.getBoundingClientRect(); return [r.top + y, r.height]; }); if (listo3d) { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.position.set(0, 1.1, 15); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix(); HH = Math.tan(13 * Math.PI / 180) * 15; HW = HH * cam.aspect; } sucio = true; }
+const estado = { color: null };
+function pinta(y) { const vh = innerHeight; let k = 0; medidas.forEach(([t], i) => { if (y > t - vh + 1) k = i; }); const q = k ? cl((y - (medidas[k][0] - vh)) / vh) : 1; const P = (i) => { const [t, h] = medidas[i]; return cl((y - t) / Math.max(1, h - vh)); }, Q = (i) => (i ? cl((y - (medidas[i][0] - vh)) / vh) : 1);
+  // fondo: el color nuevo se abre como una mancha desde el vaso
+  const w = suave(cl((q - 0.3) / 0.7)), a = lugar(Math.max(0, k - 1)), b = lugar(k), e = suave(cl((q - 0.1) / 0.9)), L = {}; for (const c in b) L[c] = k ? mix(a[c], b[c], e) : b[c];
+  $('f0').style.background = fondos[Math.max(0, k - 1)]; const f = $('f1'); f.style.background = fondos[k]; const cx = 50 + (b.x / (HW || 1)) * 50; f.style.clipPath = w >= 1 || quieto ? 'none' : `circle(${w * 125}vmax at ${cx}% 58%)`; if (quieto && q < 0.5) f.style.clipPath = 'circle(0)'; const osc = w > 0.86 ? oscuro[k] : oscuro[Math.max(0, k - 1)]; $('cab').style.color = osc ? css('--tinta') : '#fff';
+  secs.forEach((_, i) => { if (Math.abs(i - k) < 2 && !quieto) revela(i, i ? cl((Q(i) - 0.62) / 0.38 * 0.45 + P(i) * 2.2) : 1); });
+  if (!quieto) fijos.forEach((f, i) => { if (f && Math.abs(i - k) < 2) f.style.opacity = i < secs.length - 1 ? 1 - cl(Q(i + 1) * 2.6) : 1; }); const enArma = secs[k].id === 'arma' && q > 0.75; $('cab').style.opacity = enArma ? 0 : 1; $('cab').style.pointerEvents = enArma ? 'none' : '';
+  const prog = pasos.map((s) => { const i = secs.indexOf(s); return cl((Q(i) - 0.55) / 0.45 * 0.18 + P(i) * 1.25); }); barras.forEach((x, i) => (x.style.transform = `scaleX(${prog[i]})`)); $('avance').style.opacity = !k || (secs[k].id === 'arma' && q > 0.35) || (secs[k].id === 'listo' && q > 0.8 && HW < HH * 0.8) ? 0 : 1;
+  if (!listo3d) return; const arma = secs[k].id === 'arma', alto = HW < HH * 0.8, giro = P(k);
+  raiz.position.set(L.x, L.y, 0); raiz.scale.setScalar(L.s); raiz.rotation.x = 0.1;
+  vasos.forEach((v, i) => { const yo = i === 2, fx = alto ? [-1.25, 1.25, -1.25, 1.25][i] : (i - 1.5) * 2.42, fy = alto ? (i < 2 ? -0.1 : -3.7) : 0, s = L.sep; v.g.position.set(yo ? fx * s : fx * (1 + (1 - s) * 3), yo ? fy * s : fy - (alto ? (1 - s) * (i < 2 ? -9 : 9) : 0), yo ? 0 : -(1 - s) * 2); v.g.visible = yo || s > 0.02; v.g.rotation.y = yo ? L.g + (L.sep < 1 ? (giro - 0.5) * 0.9 * (1 - s) * (arma || prog[4] > 0.02 ? 0.25 : 1) : 0) : L.g; const lleno = k >= secs.findIndex((z) => z.id === 'listo');
+    if (yo) { const cr = !arma || $('crema').checked, ch = !arma || $('chile').checked; v.capa('maiz', prog[1]); v.capa('crema', cr ? prog[2] : 0); v.capa('chile', ch ? prog[3] : 0); v.partes.chile.m.position.y = v.partes.chile.relleno.position.y - v.alto + 0.02 - 0; const baja = cr ? 0 : -0.2; v.partes.chile.m.position.y = baja; v.partes.chile.relleno.position.y = v.alto - 0.02 + baja; v.cartel(prog[4]); } else { const z = lleno ? 1 : 0; v.capa('maiz', z); v.capa('crema', z); v.capa('chile', z); v.cartel(z); } });
+  const col = arma ? colorSel() : COLORES[0][1], tx = arma ? $('precio').value.trim() || ' ' : TAMANOS[2][1]; if (estado.color !== col + tx) { estado.color = col + tx; vasos[2].precio(tx, col); }
+  R.render(esc, cam); }
+function ciclo() { const d = scrollY - scr; scr = quieto || Math.abs(d) < 0.4 ? scrollY : scr + d * 0.14; if (scr !== ultimo || sucio) { ultimo = scr; sucio = false; pinta(scr); } requestAnimationFrame(ciclo); }
+
+// ---- pedido
+const colorSel = () => document.querySelector('[name=color]:checked')?.value || COLORES[0][1];
+$('colores').insertAdjacentHTML('beforeend', COLORES.map(([n, c], i) => `<label class="op"><input type="radio" name="color" id="col-${n.toLowerCase()}" value="${c}" ${i ? '' : 'checked'}><span><i style="--c:${c}"></i>${n}</span></label>`).join(''));
+const cant = [1, 1, 1, 1]; $('cant').innerHTML = TAMANOS.map(([n], i) => `<div>${n}<span><button type="button" class="mm" data-i="${i}" data-d="-1" aria-label="Quitar un vaso ${n}">−</button><output id="n${i}">1</output><button type="button" class="mm" data-i="${i}" data-d="1" aria-label="Agregar un vaso ${n}">+</button></span></div>`).join('');
+let mensaje = '';
+function resumen() { cant.forEach((c, i) => ($('n' + i).textContent = c)); const lista = TAMANOS.map(([n], i) => cant[i] && `${cant[i]} ${n.toLowerCase()}`).filter(Boolean).join(', '), enc = ['maíz', $('crema').checked && 'crema y queso', $('chile').checked && 'chile'].filter(Boolean).join(', '); mensaje = lista ? `Hola, quiero cotizar vasos para mi puesto de elotes.\nTamaños: ${lista}\nLlevan: ${enc}\nLetrero: ${COLORES.find((c) => c[1] === colorSel())[0].toLowerCase()}, precio ${$('precio').value.trim() || 'por definir'}` : 'Elige al menos un vaso.'; $('msj').textContent = mensaje; $('copiar').disabled = !lista; $('copiar').textContent = WHATSAPP ? 'Copiar y abrir WhatsApp' : 'Copiar pedido'; sucio = true; }
+$('cant').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; cant[b.dataset.i] = cl(cant[b.dataset.i] + +b.dataset.d, 0, 99); resumen(); });
+$('pedido').addEventListener('input', resumen); $('pedido').addEventListener('change', resumen);
+if (WHATSAPP) { const a = document.createElement('a'); a.id = 'wa'; a.textContent = 'Abrir WhatsApp: +' + WHATSAPP; a.target = '_blank'; a.rel = 'noopener'; $('pedido').append(a); const pon = () => (a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`); new MutationObserver(pon).observe($('msj'), { childList: true }); }
+$('pedido').addEventListener('submit', async (e) => { e.preventDefault(); let ok = false; try { await navigator.clipboard.writeText(mensaje); ok = true; } catch { const r = document.createRange(); r.selectNodeContents($('msj')); getSelection().removeAllRanges(); getSelection().addRange(r); } $('copiar').textContent = ok ? 'Pedido copiado' : 'Selecciónalo y cópialo'; setTimeout(resumen, 2200); });
+
+resumen(); try { if (T) monta(); } catch (e) { listo3d = false; } mide(); addEventListener('resize', mide); const vigia = new ResizeObserver(mide); vigia.observe(document.querySelector('main'));
+document.fonts?.load('80px Caprasimo').then(() => { vasos.forEach((v) => v.precio(v.txt)); estado.color = null; mide(); });
+if (!quieto) { const t0 = performance.now(), H = titulos[0]; (function entra() { const p = (performance.now() - t0) / 1500; if (scrollY < 20) { revela(0, cl(p)); } if (p < 1) requestAnimationFrame(entra); })(); }
+ciclo(); /*T*/
+}</script>
+</body></html>
